@@ -101,3 +101,22 @@ body {
     color: var(--color-plum-900);
   }
 }
+
+/* Calculator: fiecare pas intră din direcția în care mergi */
+@keyframes step-in-fwd {
+  from { opacity: 0; transform: translateX(32px); }
+}
+@keyframes step-in-back {
+  from { opacity: 0; transform: translateX(-32px); }
+}
+.step-enter[data-dir="fwd"] {
+  animation: step-in-fwd 0.45s var(--ease-out) both;
+}
+.step-enter[data-dir="back"] {
+  animation: step-in-back 0.45s var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-enter[data-dir] {
+    animation: none;
+  }
+}
