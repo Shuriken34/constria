@@ -59,15 +59,25 @@ export function Hero() {
             </p>
           </div>
           <div className="hero-fade flex flex-wrap gap-2.5">
-            {mainServices.map((s) => (
+            {[
+              { href: "#schimbare-acoperis", label: "Acoperiș" },
+              { href: "#foisoare", label: "Foișoare" },
+            ].map((s) => (
               <a
-                key={s.id}
-                href={`#${s.id}`}
+                key={s.href}
+                href={s.href}
                 className={`${pill} bg-cream px-5 text-plum-900 transition-transform hover:-translate-y-0.5`}
               >
-                {s.short}
+                {s.label}
               </a>
             ))}
+            <Link
+              href="/calculator/"
+              className={`${pill} bg-red text-white transition-transform hover:-translate-y-0.5`}
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              Calculează preț
+            </Link>
             <a
               href="#oferta"
               data-service="schimbare-acoperis"
